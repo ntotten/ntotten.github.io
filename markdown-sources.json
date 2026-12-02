@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /markdown-sources.json
+---
+{%- comment -%}
+Build-time input for _scripts/agent_markdown.rb, which writes each page's
+Markdown copy next to its HTML and then deletes this file from the output.
+{%- endcomment -%}
+{
+  "site": {{ site.url | jsonify }},
+  "title": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "pages": [
+    {"url": "/about/", "source": "about.md", "title": "About"}{% for post in site.posts %},
+    {"url": {{ post.url | jsonify }}, "source": {{ post.path | jsonify }}, "title": {{ post.title | jsonify }}, "date": {{ post.date | date: "%b %-d, %Y" | jsonify }}}{% endfor %}
+  ]
+}
