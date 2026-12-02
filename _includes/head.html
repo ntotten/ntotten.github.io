@@ -39,6 +39,8 @@
   <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
+  {% if page.layout == "post" or page.url == "/about/" or page.url == "/" %}<link rel="alternate" type="text/markdown" href="{{ page.url | replace:'index.html','' | append: 'index.md' | prepend: site.baseurl | prepend: site.url }}">
+  {% endif %}<link rel="alternate" type="text/plain" title="llms.txt" href="{{ "/llms.txt" | prepend: site.baseurl | prepend: site.url }}">
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

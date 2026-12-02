@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Every page below is also published as Markdown: add `index.md` to a page's URL, as these links do.
+
+## About
+
+- [About]({{ "/about/index.md" | prepend: site.url }}): who Nate Totten is
+
+## Posts
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | prepend: site.url }}index.md){% if post.description %}: {{ post.description | strip_html | strip_newlines }}{% endif %}{% endfor %}
